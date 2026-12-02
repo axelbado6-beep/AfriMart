@@ -33,6 +33,7 @@ export type Database = {
           title: string | null
           views_count: number
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -110,6 +111,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           banner_url?: string | null
           business_name: string
@@ -167,6 +169,7 @@ export type Database = {
           last_message_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           client_id: string
@@ -192,6 +195,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -226,6 +230,7 @@ export type Database = {
           product_id: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -276,6 +281,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data?: Json | null
@@ -313,6 +319,7 @@ export type Database = {
           total_price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           client_id: string
@@ -365,6 +372,7 @@ export type Database = {
           id: string
           stripe_session_id: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           created_at?: string
@@ -394,6 +402,7 @@ export type Database = {
           stock_quantity: number | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           category?: string | null
@@ -443,6 +452,7 @@ export type Database = {
           user_id: string
           user_type: Database["public"]["Enums"]["user_type"]
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           created_at?: string
@@ -476,6 +486,7 @@ export type Database = {
           rating: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           business_id: string
           client_id: string
@@ -519,6 +530,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
