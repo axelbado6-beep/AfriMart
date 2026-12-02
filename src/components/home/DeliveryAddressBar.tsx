@@ -92,7 +92,7 @@ export function DeliveryAddressBar() {
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <button className="w-full flex items-center gap-2 px-4 py-3 bg-card border-b border-border hover:bg-muted/50 transition-colors text-left">
+        <Button variant="glass-surface" className="glass-navigation address-sticky w-full h-auto rounded-none flex items-center justify-start gap-2 px-4 py-3 border-b text-left">
           <div className="flex items-center justify-center w-9 h-9 rounded-full bg-primary/10">
             <MapPin className="h-4 w-4 text-primary" />
           </div>
@@ -105,7 +105,7 @@ export function DeliveryAddressBar() {
             </div>
           </div>
           <ChevronDown className="h-4 w-4 text-muted-foreground shrink-0" />
-        </button>
+        </Button>
       </SheetTrigger>
       <SheetContent side="bottom" className="h-[85vh] rounded-t-2xl">
         <SheetHeader>

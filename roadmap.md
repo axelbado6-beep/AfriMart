@@ -6,3 +6,5 @@
 - [x] Cartes entreprises compactes.
 - [x] Explorer : deux rangées tactiles, sans menus flottants.
 - [x] Raccourcis vers le rayon choisi, avec tests du filtrage et vérification mobile.
+- [x] A : bannière photographique et survol verre dépoli sur catégories et cartes.
+- [x] B, après A : navigation translucide et boutiques plus compactes.

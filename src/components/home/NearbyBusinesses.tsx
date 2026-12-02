@@ -88,11 +88,11 @@ export function BusinessRow({ title, subtitle, mode }: Props) {
                       ? haversineKm(address, { lat: b.latitude, lng: b.longitude })
                       : null;
                   return (
-                    <Button asChild variant="ghost" key={b.id}
-                      className="group block h-auto p-0 w-48 shrink-0 text-left whitespace-normal rounded-lg overflow-hidden bg-card border border-border hover:bg-card hover:border-primary/40 motion-safe:hover:-translate-y-1 transition-all">
+                    <Button asChild variant="glass-surface" key={b.id}
+                      className="group block h-auto p-0 w-40 sm:w-48 shrink-0 text-left whitespace-normal rounded-lg overflow-hidden bg-card border border-border motion-safe:hover:-translate-y-1 transition-all">
                       <Link to={`/business/${b.id}`}>
 
-                      <div className="relative h-20 bg-muted overflow-hidden">
+                      <div className="relative h-16 sm:h-20 bg-muted overflow-hidden">
                         {b.banner_url ? (
                           <img
                             src={b.banner_url}

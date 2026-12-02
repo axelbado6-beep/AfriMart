@@ -84,7 +84,7 @@ export function PublicHeader({ onSearch }: PublicHeaderProps) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 bg-background/95 backdrop-blur-md border-b border-border">
+      <header className="glass-navigation sticky top-0 z-50 border-b">
         <div className="container mx-auto px-4 py-3">
           <div className="flex items-center justify-between gap-4">
             {/* Logo */}
@@ -95,9 +95,8 @@ export function PublicHeader({ onSearch }: PublicHeaderProps) {
                   alt="AfriMart" 
                   className="w-10 h-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6"
                 />
-                <div className="absolute inset-0 rounded-full bg-gradient-to-r from-primary to-secondary opacity-0 group-hover:opacity-30 transition-opacity blur-sm" />
               </div>
-              <span className="text-xl font-display font-bold text-foreground hidden sm:block group-hover:tracking-wider transition-all duration-300">
+              <span className="text-xl font-display font-bold text-foreground hidden sm:block">
                 Afri<span className="gradient-text animate-gradient-x bg-[length:200%_auto]">Mart</span>
               </span>
             </Link>

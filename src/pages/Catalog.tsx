@@ -305,9 +305,9 @@ export default function Catalog() {
 }
 
 const BusinessCard = ({ business, onClick }: { business: BusinessProfile; onClick: () => void }) => (
-  <Button variant="ghost" onClick={onClick}
-    className="group h-auto block w-full p-0 text-left whitespace-normal bg-card text-card-foreground rounded-lg border border-border overflow-hidden hover:bg-card hover:border-primary/40 motion-safe:hover:-translate-y-1 transition-all">
-    <div className="relative h-20 bg-muted overflow-hidden">
+  <Button variant="glass-surface" onClick={onClick}
+    className="group h-auto block w-full p-0 text-left whitespace-normal bg-card text-card-foreground rounded-lg border border-border overflow-hidden motion-safe:hover:-translate-y-1 transition-all">
+    <div className="relative h-14 sm:h-20 bg-muted overflow-hidden">
       {business.banner_url && <img src={business.banner_url} alt="" className="w-full h-full object-cover" loading="lazy" />}
     </div>
     <div className="p-3">
@@ -317,7 +317,7 @@ const BusinessCard = ({ business, onClick }: { business: BusinessProfile; onClic
         </div>
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-1.5">
-            <h3 className="font-display font-semibold text-sm truncate group-hover:text-primary">{business.business_name}</h3>
+            <h3 className="font-display font-semibold text-sm truncate">{business.business_name}</h3>
             {business.is_verified && <CheckCircle aria-label="Entreprise vérifiée" className="h-4 w-4 text-primary shrink-0" />}
           </div>
           <p className="text-xs text-muted-foreground truncate mt-1">{business.category}</p>

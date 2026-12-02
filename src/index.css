@@ -37,6 +37,13 @@
     --ring: 224 76% 40%;
     
     --radius: 1rem;
+    --glass-surface: 0 0% 100%;
+    --glass-edge: 215 18% 78%;
+    --glass-shadow: 220 15% 15%;
+    --glass-hover-shadow: inset 0 1px 0 hsl(var(--glass-surface) / 0.85), 0 8px 22px -12px hsl(var(--glass-shadow) / 0.25);
+    --photo-foreground: 0 0% 100%;
+    --photo-shade: 220 15% 8%;
+    --photo-overlay: linear-gradient(90deg, hsl(var(--photo-shade) / 0.75), hsl(var(--photo-shade) / 0.3) 45%, hsl(var(--photo-shade) / 0.02) 75%);
     
     /* AfriMart brand colors - Blue palette */
     --afrimart-orange: 224 76% 48%;
@@ -57,6 +64,9 @@
   }
   
   .dark {
+    --glass-surface: 220 12% 20%;
+    --glass-edge: 220 8% 52%;
+    --glass-hover-shadow: inset 0 1px 0 hsl(var(--photo-foreground) / 0.12), 0 8px 22px -12px hsl(var(--glass-shadow) / 0.6);
     --background: 222 47% 6%;
     --foreground: 210 40% 96%;
     
@@ -284,9 +294,10 @@
   }
   
   .product-card:hover {
-    transform: scale(1.02) translateY(-4px);
-    box-shadow: 0 25px 50px -12px hsl(var(--foreground) / 0.15);
-    border-color: hsl(var(--primary) / 0.3);
+    background: hsl(var(--glass-surface) / 0.65);
+    backdrop-filter: blur(16px);
+    box-shadow: var(--glass-hover-shadow);
+    border-color: hsl(var(--glass-edge) / 0.55);
   }
   
   .product-card:hover .product-image {
@@ -510,9 +521,50 @@
   color: hsl(var(--foreground));
   border: 1px solid hsl(var(--category-tone) / 0.16);
 }
-.category-tile:hover { background: hsl(var(--category-tone) / 0.16); color: hsl(var(--foreground)); }
+.category-tile:hover {
+  background: hsl(var(--glass-surface) / 0.65);
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--glass-edge) / 0.55);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--glass-hover-shadow);
+}
 .category-tile-icon { background: hsl(var(--category-tone) / 0.14); color: hsl(var(--category-tone)); }
 .dark .category-tile-icon { color: hsl(var(--foreground)); }
+
+/* Shared neutral glass surfaces; photography retains its own contrast tokens. */
+.glass-surface-control { color: hsl(var(--foreground)); }
+.glass-surface-control:hover,
+.glass-surface-control:focus-visible {
+  background: hsl(var(--glass-surface) / 0.65);
+  color: hsl(var(--foreground));
+  border-color: hsl(var(--glass-edge) / 0.55);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--glass-hover-shadow);
+}
+.glass-control {
+  background: hsl(var(--photo-foreground) / 0.14);
+  color: hsl(var(--photo-foreground));
+  border: 1px solid hsl(var(--photo-foreground) / 0.3);
+  backdrop-filter: blur(16px);
+  box-shadow: inset 0 1px 0 hsl(var(--photo-foreground) / 0.15);
+}
+.glass-control:hover, .glass-control:focus-visible {
+  background: hsl(var(--photo-foreground) / 0.25);
+  color: hsl(var(--photo-foreground));
+  border-color: hsl(var(--photo-foreground) / 0.6);
+}
+.photo-slide { color: hsl(var(--photo-foreground)); }
+.photo-slide::after { content: ''; position: absolute; inset: 0; background: var(--photo-overlay); pointer-events: none; }
+.photo-indicator { height: 3px; width: 8px; border-radius: 2px; background: hsl(var(--photo-foreground) / 0.5); transition: width 250ms; }
+.photo-indicator-control.glass-surface-control:hover,
+.photo-indicator-control.glass-surface-control:focus-visible { background: hsl(var(--photo-foreground) / 0.12); box-shadow: none; }
+[aria-pressed="true"] .photo-indicator { width: 24px; background: hsl(var(--photo-foreground)); }
+.glass-navigation { background: hsl(var(--background) / 0.78); backdrop-filter: blur(20px); border-color: hsl(var(--glass-edge) / 0.3); }
+.address-sticky { position: sticky; top: 72px; z-index: 40; }
+@media (max-width: 767px) { .address-sticky { top: 124px; } }
+@media (max-width: 639px) {
+  .photo-slide::after { background: linear-gradient(0deg, hsl(var(--photo-shade) / 0.92), hsl(var(--photo-shade) / 0.35) 60%, hsl(var(--photo-shade) / 0.08)); }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
