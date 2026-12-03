@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { MapPin, ChevronDown, Locate, Search, Loader2, X } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Map as MapIcon, MapPin, ChevronDown, Locate, Search, Loader2, X } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -90,9 +91,10 @@ export function DeliveryAddressBar() {
   };
 
   return (
+    <div className="address-sticky glass-navigation flex items-stretch border-b">
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="glass-surface" className="glass-navigation address-sticky w-full h-auto rounded-none flex items-center justify-start gap-2 px-4 py-3 border-b text-left">
+        <Button variant="glass-surface" className="flex-1 min-w-0 h-auto rounded-none flex items-center justify-start gap-2 px-4 py-3 text-left">
           <div className="flex items-center justify-center w-9 h-9 rounded-full bg-primary/10">
             <MapPin className="h-4 w-4 text-primary" />
           </div>
@@ -174,5 +176,12 @@ export function DeliveryAddressBar() {
         </div>
       </SheetContent>
     </Sheet>
+    <Button asChild variant="glass-surface" className="h-auto rounded-none border-l px-4 gap-2">
+      <Link to="/map" aria-label="Voir sur la carte">
+        <MapIcon className="h-4 w-4 text-primary" />
+        <span className="hidden sm:inline text-sm">Carte</span>
+      </Link>
+    </Button>
+    </div>
   );
 }

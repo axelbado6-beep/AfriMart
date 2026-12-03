@@ -22,6 +22,8 @@ import BusinessOrders from "./pages/BusinessOrders";
 import Checkout from "./pages/Checkout";
 import Settings from "./pages/Settings";
 import Subscription from "./pages/Subscription";
+import MapPage from "./pages/MapPage";
+import OrderTracking from "./pages/OrderTracking";
 
 const queryClient = new QueryClient();
 
@@ -41,6 +43,8 @@ const AnimatedRoutes = () => {
         <Route path="/chat/:conversationId" element={<Chat />} />
         <Route path="/product/:productId" element={<ProductDetails />} />
         <Route path="/orders" element={<Orders />} />
+        <Route path="/orders/:orderId/track" element={<OrderTracking />} />
+        <Route path="/map" element={<MapPage />} />
         <Route path="/checkout" element={<Checkout />} />
         <Route path="/settings" element={<Settings />} />
         <Route path="/subscription" element={<Subscription />} />

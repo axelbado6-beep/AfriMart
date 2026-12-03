@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import DashboardLayout from "@/components/layout/DashboardLayout";
@@ -140,6 +140,11 @@ const Orders = () => {
                       })}
                     </span>
                   </div>
+                  {order.status !== "cancelled" && (
+                    <Button asChild variant="outline" size="sm" className="w-full rounded-xl">
+                      <Link to={`/orders/${order.id}/track`}><Truck className="mr-2 h-4 w-4" />Suivre ma commande</Link>
+                    </Button>
+                  )}
                 </div>
               );
             })}
